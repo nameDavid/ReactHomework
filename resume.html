@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - John Doe Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Portfolio</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#skills" class="nav-link">Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a href="services.html" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a href="resume.html" class="nav-link active">Resume</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Resume Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>My Resume</h1>
+                <p>Full Stack Developer with 3+ years of experience in modern web technologies</p>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> / Resume
+                </div>
+                <div class="resume-actions">
+                    <a href="#" class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print Resume
+                    </a>
+                    <a href="#" class="btn btn-secondary">
+                        <i class="fas fa-download"></i> Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Content -->
+    <section class="resume-content">
+        <div class="container">
+            <div class="resume-layout">
+                <!-- Left Column -->
+                <div class="resume-sidebar">
+                    <!-- Profile -->
+                    <div class="resume-section">
+                        <div class="profile-image">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face" alt="John Doe">
+                        </div>
+                        <h2>John Doe</h2>
+                        <p class="title">Full Stack Developer</p>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-address-card"></i> Contact</h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>john.doe@email.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>+1 (555) 123-4567</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>New York, NY</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fab fa-linkedin"></i>
+                                <span>linkedin.com/in/johndoe</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fab fa-github"></i>
+                                <span>github.com/johndoe</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-code"></i> Technical Skills</h3>
+                        <div class="skills-list">
+                            <div class="skill-group">
+                                <h4>Frontend</h4>
+                                <ul>
+                                    <li>HTML5 & CSS3</li>
+                                    <li>JavaScript (ES6+)</li>
+                                    <li>React.js</li>
+                                    <li>Vue.js</li>
+                                    <li>TypeScript</li>
+                                    <li>Sass/SCSS</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group">
+                                <h4>Backend</h4>
+                                <ul>
+                                    <li>Node.js</li>
+                                    <li>Express.js</li>
+                                    <li>Python</li>
+                                    <li>Django</li>
+                                    <li>REST APIs</li>
+                                    <li>GraphQL</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group">
+                                <h4>Database</h4>
+                                <ul>
+                                    <li>MongoDB</li>
+                                    <li>PostgreSQL</li>
+                                    <li>MySQL</li>
+                                    <li>Redis</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group">
+                                <h4>Tools & Others</h4>
+                                <ul>
+                                    <li>Git & GitHub</li>
+                                    <li>Docker</li>
+                                    <li>AWS</li>
+                                    <li>Webpack</li>
+                                    <li>Jest</li>
+                                    <li>Figma</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-language"></i> Languages</h3>
+                        <div class="languages">
+                            <div class="language-item">
+                                <span class="language">English</span>
+                                <span class="level">Native</span>
+                            </div>
+                            <div class="language-item">
+                                <span class="language">Spanish</span>
+                                <span class="level">Conversational</span>
+                            </div>
+                            <div class="language-item">
+                                <span class="language">French</span>
+                                <span class="level">Basic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="resume-main">
+                    <!-- Professional Summary -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-user"></i> Professional Summary</h3>
+                        <p>Passionate Full Stack Developer with 3+ years of experience building scalable web applications and user interfaces. Proficient in modern JavaScript frameworks, backend technologies, and cloud services. Strong problem-solving skills with a focus on clean code, performance optimization, and user experience. Experienced in agile development environments and collaborative team projects.</p>
+                    </div>
+
+                    <!-- Work Experience -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                        
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <h4>Senior Full Stack Developer</h4>
+                                <span class="company">TechCorp Solutions</span>
+                                <span class="period">2023 - Present</span>
+                                <span class="location">New York, NY</span>
+                            </div>
+                            <ul class="experience-details">
+                                <li>Led development of a customer portal serving 10,000+ users using React and Node.js</li>
+                                <li>Implemented microservices architecture reducing system load by 40%</li>
+                                <li>Mentored 3 junior developers and conducted code reviews</li>
+                                <li>Optimized database queries resulting in 60% faster page load times</li>
+                                <li>Collaborated with UX team to improve user satisfaction scores by 35%</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <h4>Full Stack Developer</h4>
+                                <span class="company">Digital Innovations Inc.</span>
+                                <span class="period">2022 - 2023</span>
+                                <span class="location">New York, NY</span>
+                            </div>
+                            <ul class="experience-details">
+                                <li>Developed and maintained 5+ web applications using React, Vue.js, and Express</li>
+                                <li>Integrated third-party APIs and payment gateways (Stripe, PayPal)</li>
+                                <li>Implemented automated testing resulting in 50% reduction in bugs</li>
+                                <li>Built responsive designs compatible with all major browsers and devices</li>
+                                <li>Participated in agile development processes and sprint planning</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <h4>Junior Web Developer</h4>
+                                <span class="company">StartupXYZ</span>
+                                <span class="period">2022 - 2022</span>
+                                <span class="location">New York, NY</span>
+                            </div>
+                            <ul class="experience-details">
+                                <li>Assisted in developing company website and landing pages</li>
+                                <li>Fixed bugs and implemented new features based on user feedback</li>
+                                <li>Learned modern development practices and version control with Git</li>
+                                <li>Collaborated with design team to implement pixel-perfect UI components</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        
+                        <div class="education-item">
+                            <div class="education-header">
+                                <h4>Bachelor of Science in Computer Science</h4>
+                                <span class="school">New York University</span>
+                                <span class="period">2018 - 2022</span>
+                                <span class="location">New York, NY</span>
+                            </div>
+                            <p class="education-details">
+                                <strong>GPA:</strong> 3.8/4.0<br>
+                                <strong>Relevant Coursework:</strong> Data Structures, Algorithms, Web Development, Database Systems, Software Engineering
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                        
+                        <div class="certification-grid">
+                            <div class="certification-item">
+                                <h4>AWS Certified Developer Associate</h4>
+                                <span class="issuer">Amazon Web Services</span>
+                                <span class="date">2024</span>
+                            </div>
+                            <div class="certification-item">
+                                <h4>React Developer Certification</h4>
+                                <span class="issuer">Meta</span>
+                                <span class="date">2023</span>
+                            </div>
+                            <div class="certification-item">
+                                <h4>MongoDB Certified Developer</h4>
+                                <span class="issuer">MongoDB University</span>
+                                <span class="date">2023</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Projects -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-project-diagram"></i> Key Projects</h3>
+                        
+                        <div class="project-item">
+                            <h4>E-commerce Platform</h4>
+                            <p class="project-tech">React, Node.js, MongoDB, Stripe API</p>
+                            <ul>
+                                <li>Built full-featured e-commerce platform with user authentication and payment processing</li>
+                                <li>Implemented admin dashboard for inventory and order management</li>
+                                <li>Achieved 99.9% uptime with proper error handling and monitoring</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-item">
+                            <h4>Real-time Chat Application</h4>
+                            <p class="project-tech">Vue.js, Socket.io, Express, PostgreSQL</p>
+                            <ul>
+                                <li>Developed real-time messaging app supporting group chats and file sharing</li>
+                                <li>Implemented user presence indicators and message delivery status</li>
+                                <li>Optimized for mobile devices with responsive design</li>
+                            </ul>
+                        </div>
+
+                        <div class="project-item">
+                            <h4>Data Visualization Dashboard</h4>
+                            <p class="project-tech">React, D3.js, Python, FastAPI</p>
+                            <ul>
+                                <li>Created interactive dashboard for business analytics and reporting</li>
+                                <li>Integrated multiple data sources with automated data processing pipeline</li>
+                                <li>Improved decision-making process by 45% through better data visualization</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Awards & Achievements -->
+                    <div class="resume-section">
+                        <h3><i class="fas fa-trophy"></i> Awards & Achievements</h3>
+                        
+                        <div class="achievement-list">
+                            <div class="achievement-item">
+                                <h4>Employee of the Month</h4>
+                                <span class="achievement-details">TechCorp Solutions - March 2024</span>
+                            </div>
+                            <div class="achievement-item">
+                                <h4>Best Innovation Award</h4>
+                                <span class="achievement-details">Digital Innovations Inc. - 2023</span>
+                            </div>
+                            <div class="achievement-item">
+                                <h4>Dean's List</h4>
+                                <span class="achievement-details">New York University - 2020, 2021</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 John Doe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Modern Web Applications with React and Node.js - John Doe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Portfolio</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#projects" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#skills" class="nav-link">Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a href="services.html" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item">
+                    <a href="resume.html" class="nav-link">Resume</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Post Header -->
+    <section class="blog-post-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <a href="blog.html">Blog</a> / Building Modern Web Applications
+            </div>
+            <h1>Building Modern Web Applications with React and Node.js</h1>
+            <div class="post-meta">
+                <div class="author-info">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="John Doe">
+                    <span>John Doe</span>
+                </div>
+                <span class="post-date">September 28, 2025</span>
+                <span class="read-time">8 min read</span>
+            </div>
+            <div class="post-tags">
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Full Stack</span>
+                <span class="tag">JavaScript</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Post Content -->
+    <section class="blog-post-content">
+        <div class="container">
+            <div class="post-layout">
+                <article class="post-main">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=400&fit=crop" alt="Building Modern Web Applications">
+                    </div>
+
+                    <div class="post-content">
+                        <p class="lead">In today's rapidly evolving web development landscape, building modern web applications requires a solid understanding of both frontend and backend technologies. In this comprehensive guide, we'll explore how to create full-stack applications using React for the frontend and Node.js for the backend.</p>
+
+                        <h2>Why React and Node.js?</h2>
+                        <p>React and Node.js have become the go-to choice for many developers when building modern web applications. Here's why this combination works so well:</p>
+                        
+                        <ul>
+                            <li><strong>JavaScript Everywhere:</strong> Both technologies use JavaScript, allowing developers to work with a single language across the entire stack.</li>
+                            <li><strong>Component-Based Architecture:</strong> React's component-based approach makes building reusable UI components easy and maintainable.</li>
+                            <li><strong>Rich Ecosystem:</strong> Both have extensive package ecosystems (npm) with solutions for almost every need.</li>
+                            <li><strong>Performance:</strong> Node.js offers excellent performance for I/O operations, while React provides efficient virtual DOM updates.</li>
+                        </ul>
+
+                        <h2>Setting Up Your Development Environment</h2>
+                        <p>Before we dive into building our application, let's set up the necessary development environment:</p>
+
+                        <h3>Prerequisites</h3>
+                        <p>Make sure you have the following installed on your system:</p>
+                        <ul>
+                            <li>Node.js (version 14 or higher)</li>
+                            <li>npm or yarn package manager</li>
+                            <li>A code editor (VS Code recommended)</li>
+                            <li>Git for version control</li>
+                        </ul>
+
+                        <h3>Project Structure</h3>
+                        <p>A well-organized project structure is crucial for maintainability. Here's the structure I recommend:</p>
+
+                        <pre><code>my-fullstack-app/
+├── client/                 # React frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   └── utils/
+│   └── package.json
+├── server/                 # Node.js backend
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── config/
+│   └── package.json
+└── README.md</code></pre>
+
+                        <h2>Building the Backend with Node.js</h2>
+                        <p>Let's start by creating our Node.js backend. We'll use Express.js as our web framework and MongoDB for data storage.</p>
+
+                        <h3>Setting Up Express Server</h3>
+                        <p>First, let's create our basic Express server:</p>
+
+                        <pre><code>const express = require('express');
+const cors = require('cors');
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// Database connection
+mongoose.connect(process.env.MONGODB_URI, {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+});
+
+// Routes
+app.use('/api/users', require('./routes/users'));
+app.use('/api/posts', require('./routes/posts'));
+
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
+});</code></pre>
+
+                        <h3>Creating API Routes</h3>
+                        <p>Now let's create some basic API routes for our application:</p>
+
+                        <pre><code>// routes/users.js
+const express = require('express');
+const router = express.Router();
+const User = require('../models/User');
+
+// GET all users
+router.get('/', async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json(users);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// POST create user
+router.post('/', async (req, res) => {
+  try {
+    const user = new User(req.body);
+    const savedUser = await user.save();
+    res.status(201).json(savedUser);
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
+module.exports = router;</code></pre>
+
+                        <h2>Building the Frontend with React</h2>
+                        <p>Now let's create our React frontend. We'll use Create React App to bootstrap our project and add some custom components.</p>
+
+                        <h3>Setting Up React Application</h3>
+                        <p>Create a new React application:</p>
+
+                        <pre><code>npx create-react-app client
+cd client
+npm install axios react-router-dom</code></pre>
+
+                        <h3>Creating Components</h3>
+                        <p>Let's create a simple component to display users:</p>
+
+                        <pre><code>import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+const UserList = () => {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+  const fetchUsers = async () => {
+    try {
+      const response = await axios.get('http://localhost:5000/api/users');
+      setUsers(response.data);
+      setLoading(false);
+    } catch (error) {
+      console.error('Error fetching users:', error);
+      setLoading(false);
+    }
+  };
+
+  if (loading) return <div>Loading...</div>;
+
+  return (
+    <div className="user-list">
+      <h2>Users</h2>
+      {users.map(user => (
+        <div key={user._id} className="user-card">
+          <h3>{user.name}</h3>
+          <p>{user.email}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default UserList;</code></pre>
+
+                        <h2>Best Practices and Tips</h2>
+                        <p>Here are some best practices to follow when building React and Node.js applications:</p>
+
+                        <h3>Backend Best Practices</h3>
+                        <ul>
+                            <li><strong>Error Handling:</strong> Implement proper error handling middleware</li>
+                            <li><strong>Validation:</strong> Use libraries like Joi or express-validator for input validation</li>
+                            <li><strong>Security:</strong> Implement authentication and authorization</li>
+                            <li><strong>Environment Variables:</strong> Use environment variables for sensitive data</li>
+                        </ul>
+
+                        <h3>Frontend Best Practices</h3>
+                        <ul>
+                            <li><strong>State Management:</strong> Use Context API or Redux for complex state management</li>
+                            <li><strong>Code Splitting:</strong> Implement lazy loading for better performance</li>
+                            <li><strong>Error Boundaries:</strong> Use error boundaries to handle component errors gracefully</li>
+                            <li><strong>Testing:</strong> Write unit and integration tests</li>
+                        </ul>
+
+                        <h2>Deployment Considerations</h2>
+                        <p>When deploying your full-stack application, consider the following:</p>
+
+                        <ul>
+                            <li><strong>Build Process:</strong> Set up automated build and deployment pipelines</li>
+                            <li><strong>Environment Configuration:</strong> Configure different environments (development, staging, production)</li>
+                            <li><strong>Performance Monitoring:</strong> Implement monitoring and logging</li>
+                            <li><strong>Security:</strong> Use HTTPS, implement rate limiting, and secure your APIs</li>
+                        </ul>
+
+                        <h2>Conclusion</h2>
+                        <p>Building modern web applications with React and Node.js provides a powerful and flexible foundation for creating scalable applications. The combination of these technologies, along with proper project structure and best practices, will help you build maintainable and performant applications.</p>
+
+                        <p>Remember that this is just the beginning. As you continue to develop your skills, explore advanced topics like server-side rendering, GraphQL, microservices architecture, and containerization with Docker.</p>
+
+                        <div class="post-footer">
+                            <div class="share-buttons">
+                                <h4>Share this article:</h4>
+                                <a href="#" class="share-btn twitter"><i class="fab fa-twitter"></i> Twitter</a>
+                                <a href="#" class="share-btn linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                                <a href="#" class="share-btn facebook"><i class="fab fa-facebook"></i> Facebook</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <aside class="post-sidebar">
+                    <div class="author-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="John Doe">
+                        <h3>John Doe</h3>
+                        <p>Full Stack Developer with 3+ years of experience in modern web technologies. Passionate about creating efficient and user-friendly applications.</p>
+                        <div class="author-links">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="related-posts">
+                        <h3>Related Articles</h3>
+                        <div class="related-post">
+                            <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=80&h=80&fit=crop" alt="CSS Grid">
+                            <div>
+                                <h4>Mastering CSS Grid</h4>
+                                <span>5 min read</span>
+                            </div>
+                        </div>
+                        <div class="related-post">
+                            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=80&h=80&fit=crop" alt="JavaScript">
+                            <div>
+                                <h4>JavaScript Best Practices</h4>
+                                <span>7 min read</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="newsletter-sidebar">
+                        <h3>Stay Updated</h3>
+                        <p>Get the latest articles delivered to your inbox.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email">
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 John Doe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
